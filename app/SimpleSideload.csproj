@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Release</Configuration>
+    <Platform Condition="'$(Platform)'==''">ARM</Platform>
+    <ProjectGuid>{7A9C1E54-2B0D-4E8F-8C36-91D5F0A4B7E2}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <RootNamespace>Sideload</RootNamespace>
+    <AssemblyName>SimpleSideload</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion>10.0.19041.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.14393.0</TargetPlatformMinVersion>
+    <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <LangVersion>7.3</LangVersion>
+    <OutputPath>..\build\app\$(Platform)\$(Configuration)\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>true</Prefer32Bit>
+    <AppxPackageDir>..\build\packages\</AppxPackageDir>
+    <AppxBundle>Never</AppxBundle>
+    <AppxPackageSigningEnabled Condition="'$(AppxPackageSigningEnabled)'==''">false</AppxPackageSigningEnabled>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <!-- WithMock puts a pretend phone inside the app for testing on a PC. Builds for the phone never have it. -->
+  <PropertyGroup Condition="'$(WithMock)'=='' and '$(Configuration)'=='Debug'"><WithMock>true</WithMock></PropertyGroup>
+  <PropertyGroup Condition="'$(WithMock)'=='true'"><DefineConstants>MOCK;$(DefineConstants)</DefineConstants></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><DefineConstants>DEBUG;$(DefineConstants)</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <Optimize>true</Optimize><UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'"><PlatformTarget>ARM</PlatformTarget></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'"><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'"><PlatformTarget>x86</PlatformTarget></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'"><PlatformTarget>ARM</PlatformTarget></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'"><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x86'"><PlatformTarget>x86</PlatformTarget></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.14" />
+    <!-- Brings its own C# compiler, for Visual Studio installs without one. -->
+    <PackageReference Include="Microsoft.Net.Compilers.Toolset" Version="4.14.0" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <SDKReference Include="WindowsMobile, Version=10.0.19041.0"><Name>Windows Mobile Extensions for the UWP</Name></SDKReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml"><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></ApplicationDefinition>
+    <Compile Include="Controls\Bar.cs" />
+    <Compile Include="Controls\Look.cs" />
+    <Compile Include="Controls\Motion.cs" />
+    <Compile Include="Controls\Opposite.cs" />
+    <Compile Include="Core\Details.cs" />
+    <Compile Include="Core\Files.cs" />
+    <Compile Include="Core\InstallQueue.cs" />
+    <Compile Include="Core\InstalledApps.cs" />
+    <Compile Include="Core\Installer.cs" />
+    <Compile Include="Core\Item.cs" />
+    <Compile Include="Core\MiniZip.cs" />
+    <Compile Include="Core\PackageInfo.cs" />
+    <Compile Include="Core\Phone.cs" />
+    <Compile Include="Core\Problems.cs" />
+    <Compile Include="Core\Settings.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\AppsPage.xaml.cs"><DependentUpon>AppsPage.xaml</DependentUpon></Compile>
+    <Page Include="Pages\AppsPage.xaml"><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="Pages\BrowsePage.xaml.cs"><DependentUpon>BrowsePage.xaml</DependentUpon></Compile>
+    <Page Include="Pages\BrowsePage.xaml"><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="Pages\QueuePage.xaml.cs"><DependentUpon>QueuePage.xaml</DependentUpon></Compile>
+    <Page Include="Pages\QueuePage.xaml"><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="Pages\SettingsPage.xaml.cs"><DependentUpon>SettingsPage.xaml</DependentUpon></Compile>
+    <Page Include="Pages\SettingsPage.xaml"><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+    <AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest>
+    <Content Include="Assets\*.png" />
+    <Content Include="Properties\Default.rd.xml" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WithMock)'=='true'">
+    <Compile Include="..\test\PretendInstaller.cs"><Link>PretendInstaller.cs</Link></Compile>
+  </ItemGroup>
+  <PropertyGroup Condition="'$(VisualStudioVersion)'=='' or '$(VisualStudioVersion)' &lt; '14.0'"><VisualStudioVersion>14.0</VisualStudioVersion></PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+</Project>

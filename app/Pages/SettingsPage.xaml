@@ -1,0 +1,32 @@
+<Page x:Class="Sideload.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="Black">
+    <ScrollViewer>
+        <StackPanel x:Name="Body" Padding="18,10,18,30">
+            <TextBlock Text="SIMPLE SIDELOAD" Style="{StaticResource PageName}" />
+            <TextBlock Text="settings" Style="{StaticResource Huge}" />
+
+            <StackPanel x:Name="VolumePart">
+                <TextBlock Text="install apps to" Style="{StaticResource Section}" />
+                <StackPanel x:Name="VolumeList" />
+            </StackPanel>
+
+            <TextBlock Text="after installing" Style="{StaticResource Section}" />
+            <ToggleSwitch x:Name="DeleteSwitch" OnContent="delete the file" OffContent="keep the file" Toggled="OnDelete" AutomationProperties.Name="delete the file after installing" />
+            <TextBlock Style="{StaticResource Note}" Text="Only files that installed without a problem are deleted." />
+
+            <TextBlock Text="colour" Style="{StaticResource Section}" />
+            <ToggleSwitch x:Name="GreenSwitch" OnContent="green" OffContent="the phone's colour" Toggled="OnGreen" AutomationProperties.Name="green" />
+
+            <TextBlock Text="direct installs" Style="{StaticResource Section}" />
+            <TextBlock x:Name="DirectText" FontSize="16" />
+            <TextBlock x:Name="DirectNote" Style="{StaticResource Note}" Margin="0,4,0,0" />
+
+            <TextBlock Text="open packages here" Style="{StaticResource Section}" />
+            <TextBlock Style="{StaticResource Note}" Text="To make this app open when you tap a package in File Explorer, use Interop Tools' registry editor. Under HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DefaultApplications, set .appx, .appxbundle and .xap (as strings) to:" />
+            <TextBlock x:Name="FamilyText" FontSize="14" Margin="0,6,0,0" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+
+            <TextBlock x:Name="AboutText" Style="{StaticResource Note}" Margin="0,34,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,73 @@
+<Page x:Class="Sideload.Pages.BrowsePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Sideload.Controls" xmlns:core="using:Sideload.Core"
+    NavigationCacheMode="Required" Background="Black">
+    <Page.Resources>
+        <DataTemplate x:Key="FileRow" x:DataType="core:Item">
+            <Grid Background="{x:Bind RowBrush, Mode=OneWay}" Padding="18,7,14,7" c:Tilt.IsOn="True">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <Grid Width="50" Height="50" Background="{x:Bind TileBrush}">
+                    <Path Data="M0,2 L0,18 L24,18 L24,4 L11,4 L9,2 Z M0,7 L24,7" Fill="White" Stroke="#40000000" Width="24" Height="18" Stretch="Fill" Visibility="{x:Bind FolderVisible}" />
+                    <FontIcon Glyph="{x:Bind Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="21" Visibility="{x:Bind GlyphVisible, Mode=OneWay}" />
+                    <Image Source="{x:Bind Icon, Mode=OneWay}" Width="40" Height="40" />
+                    <Border BorderBrush="#30FFFFFF" BorderThickness="1,1,0,0" />
+                </Grid>
+                <StackPanel Grid.Column="1" Margin="13,0,8,0" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind Title, Mode=OneWay}" FontSize="18" FontWeight="SemiLight" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{x:Bind Detail, Mode=OneWay}" Visibility="{x:Bind DetailVisible, Mode=OneWay}" FontSize="12.5" Foreground="{x:Bind DetailBrush, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Border Grid.Column="2" Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentBrush}" Visibility="{x:Bind CheckVisible, Mode=OneWay}">
+                    <FontIcon Glyph="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="13" />
+                </Border>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel x:Name="Header" Padding="18,10,18,8">
+            <TextBlock Text="SIMPLE SIDELOAD" Style="{StaticResource PageName}" />
+            <StackPanel x:Name="PlaceBar" Orientation="Horizontal" Height="56" />
+            <Button x:Name="Up" Style="{StaticResource BareButton}" Click="OnUp" Visibility="Collapsed" HorizontalAlignment="Stretch" Padding="0,6" AutomationProperties.Name="up a folder">
+                <StackPanel Orientation="Horizontal">
+                    <FontIcon Glyph="&#xE74A;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{StaticResource AccentLightBrush}" />
+                    <TextBlock x:Name="Trail" FontSize="15" Margin="10,0,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <ListView x:Name="List" Grid.Row="1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="OnItem" ItemTemplate="{StaticResource FileRow}"
+            ItemContainerStyle="{StaticResource Row}" ContainerContentChanging="OnRowShown" AutomationProperties.Name="files">
+            <ListView.ItemContainerTransitions><TransitionCollection /></ListView.ItemContainerTransitions>
+            <ListView.RenderTransform><TranslateTransform x:Name="ListMove" /></ListView.RenderTransform>
+        </ListView>
+        <TextBlock x:Name="Empty" Grid.Row="1" Style="{StaticResource Note}" FontSize="16" Margin="18,20" Visibility="Collapsed" />
+
+        <Button x:Name="Strip" Grid.Row="2" Style="{StaticResource BareButton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="{StaticResource PanelBrush}" Visibility="Collapsed" Click="OnStrip" AutomationProperties.Name="show installing">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition /><RowDefinition Height="3" /></Grid.RowDefinitions>
+                <TextBlock x:Name="StripText" Margin="18,9" FontSize="14" TextTrimming="CharacterEllipsis" />
+                <c:Bar x:Name="StripBar" Grid.Row="1" />
+            </Grid>
+        </Button>
+
+        <Grid Grid.Row="3" Background="{StaticResource PanelBrush}" Height="76">
+            <Grid x:Name="Tools" Padding="6,0">
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Button x:Name="AllButton" Style="{StaticResource RoundButton}" Tag="&#xE8B3;" Content="select all" Click="OnAll" />
+                <Button x:Name="SortButton" Grid.Column="1" Style="{StaticResource RoundButton}" Tag="&#xE8CB;" Click="OnSort" />
+                <Button Grid.Column="2" Style="{StaticResource RoundButton}" Tag="&#xE71D;" Content="installed" Click="OnApps" />
+                <Button Grid.Column="3" Style="{StaticResource RoundButton}" Tag="&#xE713;" Content="settings" Click="OnSettings" />
+            </Grid>
+            <Grid x:Name="Chosen" Padding="12" Visibility="Collapsed" Background="{StaticResource PanelBrush}">
+                <Grid.RenderTransform><TranslateTransform x:Name="ChosenMove" /></Grid.RenderTransform>
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <Button x:Name="InstallButton" Style="{StaticResource BigButton}" Click="OnInstall" />
+                <Button x:Name="MoreButton" Grid.Column="1" Style="{StaticResource GreyButton}" Width="64" Margin="8,0,0,0" Content="all" Click="OnAll" />
+                <Button Grid.Column="2" Style="{StaticResource GreyButton}" Width="52" Margin="8,0,0,0" Padding="0" Click="OnClear" AutomationProperties.Name="choose none">
+                    <FontIcon Glyph="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="16" />
+                </Button>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

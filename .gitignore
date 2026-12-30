@@ -1,0 +1,19 @@
+# Everything is ignored unless it's listed here, so keys, packages and other private files can't be uploaded by accident.
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/app/
+!/docs/
+!/test/
+!/tools/
+
+obj/
+bin/
+.vs/
+*.user
+*.pfx
+*.cer
+*.appx
+*.key
