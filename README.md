@@ -3,7 +3,7 @@
 Install apps and certificates straight from the phone or its SD card. The file browser is built in, you can pick as many files as you
 like, and you see how far each one is.
 
-**[Download the latest version](https://github.com/jamoijyt/SimpleSideload-W10M/releases/latest)**
+**[Get the files for the phone](phone)**: no zip to unpack
 
 <img src="docs/browse.png" width="240" alt="Browsing the Downloads folder"> <img src="docs/installing.png" width="240" alt="Installing 3 of 6, with progress"> <img src="docs/finished.png" width="240" alt="Finished, with one error explained">
 
@@ -32,13 +32,17 @@ Needs Windows 10 Mobile build 14393 or later.
 ## Install it on the phone
 
 1. On the phone: Settings > Update & security > For developers > **Developer mode**. Turn on **Device discovery** and **Device Portal** too.
-2. On the PC, download the zip from the [latest release](https://github.com/jamoijyt/SimpleSideload-W10M/releases/latest) and unpack it.
-3. Open the address Device Portal shows in the PC's browser, then go to **Apps**. Choose `SimpleSideload.appx`, add the three Microsoft
-   `.appx` files from the same folder as dependencies, and press **Go**.
+2. On the PC, download these four files:
+   - [SimpleSideload.appx](https://github.com/jamoijyt/SimpleSideload-W10M/raw/main/phone/SimpleSideload.appx)
+   - [Microsoft.NET.Native.Framework.1.7.appx](https://github.com/jamoijyt/SimpleSideload-W10M/raw/main/phone/Microsoft.NET.Native.Framework.1.7.appx)
+   - [Microsoft.NET.Native.Runtime.1.7.appx](https://github.com/jamoijyt/SimpleSideload-W10M/raw/main/phone/Microsoft.NET.Native.Runtime.1.7.appx)
+   - [Microsoft.VCLibs.ARM.14.00.appx](https://github.com/jamoijyt/SimpleSideload-W10M/raw/main/phone/Microsoft.VCLibs.ARM.14.00.appx)
+3. Open the address Device Portal shows in the PC's browser, then go to **Apps**. Choose `SimpleSideload.appx`, add the three
+   Microsoft files as dependencies, and press **Go**.
 
-To update, install the new version over the old one.
+To update, install the new `SimpleSideload.appx` over the old one.
 
-If the phone refuses the certificate, copy `SimpleSideload.cer` to the phone, open it there, and try again.
+If the phone refuses the certificate, copy [SimpleSideload.cer](https://github.com/jamoijyt/SimpleSideload-W10M/raw/main/phone/SimpleSideload.cer) to the phone, open it there, and try again.
 
 ## Turn on direct installs
 
@@ -70,6 +74,7 @@ another key, so uninstall the downloaded one first.
 | | |
 | --- | --- |
 | `app` | The app, in C# and XAML. `Core/Installer.cs` does the installing |
+| `phone` | The finished app, ready to install |
 | `test` | The pretend phone, and a check that packages can be read |
 | `tools` | Build and test scripts |
 
