@@ -9,9 +9,9 @@ like, and you see how far each one is.
 
 The apps in these pictures are made up, for testing.
 
-**This hasn't been tried on a real phone yet.** On a PC, it installed signed `.appx` packages through Windows for real, and the rest ran
-against a pretend phone. Installing `.xap` files and certificates still needs a real phone to prove it, so
-[tell me](https://github.com/jamoijyt/SimpleSideload-W10M/issues) how it goes, with the error code if there is one.
+**Real phones so far:** a Lumia 1520, where version 1.0.0 installed one app and froze on two others. 1.0.1 fixes a cause of that, but hasn't
+been back on the phone yet. On a PC, it installs signed `.appx` packages through Windows for real, and the rest is tested with a pretend
+phone. If something goes wrong, [tell me](https://github.com/jamoijyt/SimpleSideload-W10M/issues) and add the log from the app's settings.
 
 ## What it does
 
@@ -22,6 +22,7 @@ against a pretend phone. Installing `.xap` files and certificates still needs a 
 - **Bulk installs.** Choose files from any folders and install them in one go. Certificates and runtimes go first, and you can keep
   browsing meanwhile.
 - **Progress** for each file and for all of them together.
+- **Cancel** one app or all of them, even halfway through. If Windows stops answering, the app says so and moves on.
 - **Errors in plain words,** with what to do about them and the code underneath.
 - **Installed apps.** Open them, or uninstall several at once. Windows' own apps are left out.
 - **Your choice** of phone or SD card, and of deleting files once they're installed.
@@ -52,6 +53,7 @@ Without the unlock, each file opens the phone's own installer instead, one at a 
 - **`.cer` and `.crt` files on an SD card** may not show up. Copy them to the phone.
 - **A phone takes about 20 unsigned apps.** The app tries the normal way first, so only packages that need it count.
 - **To open packages here by tapping them,** the phone's registry probably needs a change. The app's settings show what to enter.
+- **If an install froze,** restart the phone before trying again. **Save the log** in settings writes what happened to Downloads.
 - Only install packages from people you trust.
 
 ## Build it
@@ -72,7 +74,7 @@ another key, so uninstall the downloaded one first.
 | `tools` | Build and test scripts |
 
 To try it on a PC, run `python tools/make-test-phone.py` once (needs Pillow), then `tools\Start-TestApp.ps1`. Add `-Native` to use the phone's compiler.
-`tools/test-flow.sh` clicks through the app and takes pictures.
+`tools/test-flow.sh` clicks through the app and takes pictures, and `tools/test-lost.sh` checks that no install's answer goes missing.
 
 ## Thanks
 

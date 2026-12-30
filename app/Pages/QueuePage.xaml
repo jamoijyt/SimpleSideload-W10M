@@ -5,7 +5,7 @@
     <Page.Resources>
         <DataTemplate x:Key="JobRow" x:DataType="core:Job">
             <Grid Padding="18,8,18,8">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                 <Grid Width="42" Height="42" Background="{StaticResource AccentTileBrush}" VerticalAlignment="Top">
                     <FontIcon Glyph="{x:Bind Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="18" />
@@ -18,7 +18,11 @@
                 </StackPanel>
                 <TextBlock Grid.Column="2" Text="{x:Bind Percent, Mode=OneWay}" FontSize="15" VerticalAlignment="Center" />
                 <FontIcon Grid.Column="2" Glyph="{x:Bind Mark, Mode=OneWay}" FontFamily="Segoe MDL2 Assets" FontSize="17" Foreground="{x:Bind StatusBrush, Mode=OneWay}" />
-                <c:Bar Grid.Row="1" Grid.ColumnSpan="3" Height="3" Margin="0,8,0,0" Value="{x:Bind Part, Mode=OneWay}" Visibility="{x:Bind BarVisible, Mode=OneWay}" />
+                <Button Grid.Column="3" Style="{StaticResource BareButton}" Width="44" Height="44" Margin="4,0,-12,0" HorizontalContentAlignment="Center" Click="OnCancelOne"
+                    Visibility="{x:Bind CancelVisible, Mode=OneWay}" AutomationProperties.Name="{x:Bind CancelName}">
+                    <FontIcon Glyph="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="{StaticResource QuietBrush}" />
+                </Button>
+                <c:Bar Grid.Row="1" Grid.ColumnSpan="4" Busy="{x:Bind Busy, Mode=OneWay}" Height="3" Margin="0,8,0,0" Value="{x:Bind Part, Mode=OneWay}" Visibility="{x:Bind BarVisible, Mode=OneWay}" />
             </Grid>
         </DataTemplate>
     </Page.Resources>

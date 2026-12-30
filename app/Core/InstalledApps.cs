@@ -52,7 +52,7 @@ namespace Sideload.Core
             Package package = null;
             try
             {
-                package = new PackageManager().FindPackageForUser("", row.Path);
+                package = await Task.Run(() => new PackageManager().FindPackageForUser("", row.Path));
                 var entries = await package.GetAppListEntriesAsync();
                 var picture = new BitmapImage { DecodePixelType = DecodePixelType.Logical, DecodePixelWidth = 48 };
                 using (var data = await entries[0].DisplayInfo.GetLogo(new Size(48, 48)).OpenReadAsync()) await picture.SetSourceAsync(data);
@@ -72,15 +72,18 @@ namespace Sideload.Core
 
         public static async Task<Result> RemoveAsync(string fullName, Action<double> progress)
         {
-            try { return await Installer.WaitAsync(new PackageManager().RemovePackageAsync(fullName), progress); }
-            catch (Exception e) { return new Result { Outcome = Outcome.Failed, Code = e.HResult, Text = Problems.Explain(e.HResult, e.Message) }; }
+            Log.Write("uninstall " + fullName);
+            var result = await Engine.RunAsync(() => new PackageManager().RemovePackageAsync(fullName), new Engine.Watch { Progress = progress });
+            Log.Write("  " + result.Outcome + (result.Code == 0 ? "" : " " + Problems.Code(result.Code)));
+            return result;
         }
 
         public static async Task<bool> OpenAsync(string fullName)
         {
             try
             {
-                var entries = await new PackageManager().FindPackageForUser("", fullName).GetAppListEntriesAsync();
+                var package = await Task.Run(() => new PackageManager().FindPackageForUser("", fullName));
+                var entries = await package.GetAppListEntriesAsync();
                 return entries.Count > 0 && await entries[0].LaunchAsync();
             }
             catch (Exception) { return false; }

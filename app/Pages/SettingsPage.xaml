@@ -26,6 +26,10 @@
             <TextBlock Style="{StaticResource Note}" Text="To make this app open when you tap a package in File Explorer, use Interop Tools' registry editor. Under HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DefaultApplications, set .appx, .appxbundle and .xap (as strings) to:" />
             <TextBlock x:Name="FamilyText" FontSize="14" Margin="0,6,0,0" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
 
+            <TextBlock Text="when something goes wrong" Style="{StaticResource Section}" />
+            <TextBlock x:Name="LogNote" Style="{StaticResource Note}" Text="The log says what happened to each install, with file names and error codes. It's still there after restarting the phone, and only leaves it if you send it." />
+            <Button Content="save the log" Style="{StaticResource GreyButton}" Margin="0,10,0,0" Click="OnLog" />
+
             <TextBlock x:Name="AboutText" Style="{StaticResource Note}" Margin="0,34,0,0" />
         </StackPanel>
     </ScrollViewer>

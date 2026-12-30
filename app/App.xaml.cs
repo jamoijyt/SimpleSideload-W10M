@@ -24,6 +24,9 @@ namespace Sideload
         public App()
         {
             InitializeComponent();
+            UnhandledException += (s, e) => Log.Write("CRASH " + e.Message + " " + e.Exception);
+            Suspending += (s, e) => { if (InstallQueue.Current != null && InstallQueue.Current.Running) Log.Write("  the phone put the app to sleep"); };
+            Resuming += (s, e) => { if (InstallQueue.Current != null && InstallQueue.Current.Running) Log.Write("  awake again"); };
 #if MOCK
             UnhandledException += (s, e) => System.IO.File.AppendAllText(ApplicationData.Current.LocalFolder.Path + "\\crash.log", e.Message + "\r\n" + e.Exception + "\r\n");
 #endif
@@ -56,6 +59,7 @@ namespace Sideload
         private void Prepare()
         {
             if (Frame != null) return;
+            Log.Begin();
             Look.Apply();
             var frame = new Frame { Background = new SolidColorBrush(Colors.Black), ContentTransitions = null };
             Window.Current.Content = frame;
@@ -66,6 +70,9 @@ namespace Sideload
 #endif
             InstallQueue.Current = new InstallQueue(Window.Current.Dispatcher, installer);
             var ignored = installer.CanInstallAsync();
+#if MOCK
+            LostAnswers.RunIfAsked();
+#endif
             SystemNavigationManager.GetForCurrentView().BackRequested += OnBack;
             var bar = ApplicationView.GetForCurrentView().TitleBar;
             bar.BackgroundColor = bar.InactiveBackgroundColor = bar.ButtonBackgroundColor = bar.ButtonInactiveBackgroundColor = Colors.Black;

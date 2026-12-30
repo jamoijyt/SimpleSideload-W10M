@@ -32,6 +32,8 @@ appx(D + '/untrusted-Radio.appx', 'Pocket Radio', 'Test.Radio', '1.0.9.0', c='#f
 appx(D + '/DeskOnly_x64.appx', 'Desk Only', 'Test.Desk', '5.0.0.0', arch='x86', family='Windows.Desktop', c='#ddd')
 appx(D + '/Microsoft.VCLibs.ARM.14.00.appx', 'VCLibs', 'Microsoft.VCLibs.140.00', '14.0.30704.0', framework=True, c='#ddd', shape='#', pad=600_000)
 appx(D + '/Tools/Hex #1 100%.appx', 'Hex Tool', 'Test.Hex', '0.9.0.0', c='#b9f6ca')
+# test/PretendInstaller.cs gets stuck in a different way for each of these
+for i, n in enumerate(('Slow', 'Frozen', 'Stubborn', 'Busy', 'Unsaid', 'Normal')): appx(f'{D}/Stuck/{i}-{n.lower()}.appx', f'{n} app', f'Test.{n}', '1.0.0.0', c='#fff', shape='o^#'[i % 3], pad=1_000_000)
 open(D + '/half-downloaded.appxbundle', 'wb').write(os.urandom(500_000))
 open(D + '/readme.txt', 'w').write('not shown')
 shutil.copy(os.environ['TESTCERT'], D + '/Lantern.cer') if os.environ.get('TESTCERT') else open(D + '/Lantern.cer', 'wb').write(os.urandom(800))

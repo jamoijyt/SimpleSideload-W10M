@@ -54,6 +54,12 @@ namespace Sideload.Pages
                 : "Windows won't let this app install others, so each file opens the phone's own installer instead. To turn this on, open Interop Tools, go to Unlock, switch on Interop/Cap Unlock and New Capability Engine Unlock, and restart the phone.";
         }
 
+        private async void OnLog(object sender, RoutedEventArgs e)
+        {
+            try { LogNote.Text = await Log.SaveAsync(); }
+            catch (System.Exception problem) { LogNote.Text = "It couldn't be saved: " + problem.Message; }
+        }
+
         private void OnDelete(object sender, RoutedEventArgs e) { Settings.DeleteAfter = DeleteSwitch.IsOn; }
         private void OnGreen(object sender, RoutedEventArgs e) { Settings.Green = GreenSwitch.IsOn; Look.Apply(); }
     }

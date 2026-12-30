@@ -32,6 +32,7 @@ namespace Sideload.Core
                 case 0x80073D06: return "A newer version is already installed. Uninstall it to go back.";
                 case 0x80073D10: return "It's made for a different kind of processor.";
                 case 0x80073D11: return "The phone has reached its limit of unsigned apps. Uninstall one first.";
+                case 0x800705B4: return "Windows stopped answering. Restart the phone, then try it on its own.";
                 case 0x80070002:
                 case 0x80070003: return "The file is gone.";
             }

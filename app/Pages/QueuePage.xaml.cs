@@ -27,24 +27,25 @@ namespace Sideload.Pages
 
         private void Refresh()
         {
-            int all = queue.Jobs.Count, failed = queue.Failed, passed = queue.Jobs.Count(j => j.State == State.Passed), done = queue.Finished - failed - passed;
+            int all = queue.Jobs.Count, failed = queue.Failed, cancelled = queue.Cancelled, passed = queue.Jobs.Count(j => j.State == State.Passed), done = queue.Finished - failed - passed - cancelled;
             TotalBar.Value = queue.Progress;
             Total.Text = (int)(queue.Progress * 100) + "%";
             if (queue.Running)
             {
                 Heading.Text = "INSTALLING";
                 Count.Text = Math.Min(all, queue.Finished + 1) + " of " + all;
-                bool more = queue.Jobs.Any(j => j.State == State.Waiting);
-                Set(Left, more ? "stop after this" : null);
+                Set(Left, all == 1 ? "cancel" : "cancel all");
+                Left.IsEnabled = queue.Jobs.Any(j => j.State < State.Done && !j.Stop.IsCancellationRequested);
                 Set(Right, "add more");
                 if (queue.Now != null && queue.Now != shown) { shown = queue.Now; List.ScrollIntoView(shown); }
             }
             else
             {
-                Heading.Text = failed + passed > 0 && done > 0 ? "FINISHED, " + done + " INSTALLED" : "FINISHED";
+                Heading.Text = failed + passed + cancelled > 0 && done > 0 ? "FINISHED, " + done + " INSTALLED" : "FINISHED";
                 Total.Text = "";
-                Count.Text = failed > 0 ? failed + " failed" : passed > 0 ? passed + " passed on" : done + " installed";
-                Set(Left, failed > 0 ? "try again" : null);
+                Count.Text = failed > 0 ? failed + " failed" : cancelled > 0 ? cancelled + " cancelled" : passed > 0 ? passed + " passed on" : done + " installed";
+                Set(Left, failed + cancelled > 0 ? "try again" : null);
+                Left.IsEnabled = true;
                 Set(Right, "done");
                 var first = queue.Jobs.FirstOrDefault(j => j.State == State.Failed);
                 if (first != null) List.ScrollIntoView(first);
@@ -59,7 +60,8 @@ namespace Sideload.Pages
             if (text != null && !Equals(button.Content, text)) button.Content = text;
         }
 
-        private void OnLeft(object sender, RoutedEventArgs e) { if (queue.Running) queue.Stop(); else queue.Retry(); }
+        private void OnLeft(object sender, RoutedEventArgs e) { if (queue.Running) queue.CancelAll(); else queue.Retry(); }
+        private void OnCancelOne(object sender, RoutedEventArgs e) { queue.Cancel((Job)((FrameworkElement)sender).DataContext); }
         private void OnRight(object sender, RoutedEventArgs e) { if (Frame.CanGoBack) Frame.GoBack(); }
     }
 }

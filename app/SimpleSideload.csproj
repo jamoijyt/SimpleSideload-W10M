@@ -59,11 +59,13 @@
     <Compile Include="Controls\Motion.cs" />
     <Compile Include="Controls\Opposite.cs" />
     <Compile Include="Core\Details.cs" />
+    <Compile Include="Core\Engine.cs" />
     <Compile Include="Core\Files.cs" />
     <Compile Include="Core\InstallQueue.cs" />
     <Compile Include="Core\InstalledApps.cs" />
     <Compile Include="Core\Installer.cs" />
     <Compile Include="Core\Item.cs" />
+    <Compile Include="Core\Log.cs" />
     <Compile Include="Core\MiniZip.cs" />
     <Compile Include="Core\PackageInfo.cs" />
     <Compile Include="Core\Phone.cs" />
@@ -84,6 +86,7 @@
     <Content Include="Properties\Default.rd.xml" />
   </ItemGroup>
   <ItemGroup Condition="'$(WithMock)'=='true'">
+    <Compile Include="..\test\LostAnswers.cs"><Link>LostAnswers.cs</Link></Compile>
     <Compile Include="..\test\PretendInstaller.cs"><Link>PretendInstaller.cs</Link></Compile>
   </ItemGroup>
   <PropertyGroup Condition="'$(VisualStudioVersion)'=='' or '$(VisualStudioVersion)' &lt; '14.0'"><VisualStudioVersion>14.0</VisualStudioVersion></PropertyGroup>
